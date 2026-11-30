@@ -14,7 +14,7 @@ export default defineConfig({
         rewrite: (p) => p.replace(/^\/espn\/scoreboard/, '/apis/site/v2/sports/golf/pga/scoreboard'),
       },
       '/espn/leaderboard': {
-        target: 'https://site.web.api.espn.com',
+        target: 'https://site.api.espn.com',
         changeOrigin: true,
         rewrite: (p) => p.replace(/^\/espn\/leaderboard/, '/apis/site/v2/sports/golf/leaderboard'),
       },

@@ -11,7 +11,7 @@
  */
 const ROUTES = {
   '/scoreboard': 'https://site.api.espn.com/apis/site/v2/sports/golf/pga/scoreboard',
-  '/leaderboard': 'https://site.web.api.espn.com/apis/site/v2/sports/golf/leaderboard',
+  '/leaderboard': 'https://site.api.espn.com/apis/site/v2/sports/golf/leaderboard',
 };
 const FORWARD_PARAMS = ['dates', 'event', 'league'];
 const SHORT_TTL = 300;
@@ -52,8 +52,13 @@ export default {
     let res = await cache.match(cacheKey);
 
     if (!res) {
-      const up = await fetch(upstream.toString(), { headers: { Accept: 'application/json' } });
-      if (!up.ok) return new Response(`ESPN returned ${up.status}`, { status: 502, headers: cors });
+      const up = await fetch(upstream.toString(), {
+        headers: {
+          Accept: 'application/json',
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
+        },
+      });
+      if (!up.ok) return new Response(`ESPN returned ${up.status} for ${upstream.pathname}`, { status: 502, headers: cors });
       res = new Response(up.body, up);
       res.headers.set('Cache-Control', `public, max-age=${ttl}`);
       ctx.waitUntil(cache.put(cacheKey, res.clone()));
