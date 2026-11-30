@@ -1,0 +1,8 @@
+name = "caddie-proxy"
+main = "index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Comma-separated list of sites allowed to call this Worker.
+# Add http://localhost:5173 if you want to test the deployed Worker from `npm run dev`.
+ALLOWED_ORIGINS = "https://caddyshackk.github.io"
